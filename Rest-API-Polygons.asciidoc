@@ -1,27 +1,84 @@
-paths:
-  /polygons:
-    post:
-      summary: Create new polygon
-      requestBody:
-        required: true
-        content:
+title: Polygon Creator API
+
+baseUri: https://createpolygon.com
+
+/polygons:
+  post:
+    description: Create new polygon.
+    body:
+      application/json:
+        example: |
+          {
+            "vertices": [
+                 [x1,y1],
+                 [x2,y2],
+                 [x3,y3],
+                 [x4,y4]
+                 ],
+            "color": "#FF0000",
+          }
+    responses:
+      201:
+        body:
           application/json:
-            schema:
-              type: object
-              properties:
-                vertices:
-                  type: array
-                  items:
-                    type: array
-                    minItems: 2
-                    maxItems: 2
-                  minItems: 3
-      responses:
-        '201':
-          description: Многоугольник создан
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Polygon'
-        '400':
-          description: Неверные данные многоугольника
+            example: { "id": 1, "vertices": [...], "color": "#FF0000", "createdAt": "2024-10-31 00:00:00"}
+      400:
+        description: Invalid request body.
+
+/polygonsList:
+ get:
+    description: Retrieves all polygons.
+    responses:
+      200:
+        body:
+          application/json:
+            example: [{ "id": 1, "vertices": [...], "color": "#FF0000", "createdAt": "2024-10-31", "updatedAt": null }, { "id": 2, "vertices": [...], ...}, ...]
+      404:
+        description: Polygons not found.
+
+/polygons/{id}:
+  get:
+    description: Retrieves a polygon by ID.
+    parameters:
+      id:
+        description: The ID of the polygon to retrieve.
+        type: integer
+        required: true     
+    responses:
+      200:
+        body:
+          application/json:
+            example: { "id": 1, "vertices": [...], "color": "#FF0000", "createdAt": "2024-10-31", "updatedAt": null }
+      404:
+        description: Polygon not found.
+
+  put:
+    description: Update polygon.
+    body:
+      application/json:
+        example: |
+          {
+            "vertices": [
+              [x1,y1],
+              [x2,y2],
+              [x3,y3],
+              [x4,y4]
+            ]
+          }
+    responses:
+      200:
+        body:
+          application/json:
+            example: { "id": 1, "vertices": [...], "color": "#FF0001", "createdAt": "2024-10-31", "updatedAt": "2024-11-01" }
+      404:
+        description: Polygon not found.
+      400:
+        description: Invalid request body.
+
+  delete:
+    description: Deletes a polygon.
+    responses:
+      204:
+        description: Polygon deleted successfully.
+      404:
+        description: Polygon not found.

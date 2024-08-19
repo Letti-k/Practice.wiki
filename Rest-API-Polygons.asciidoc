@@ -1,7 +1,7 @@
 paths:
   /polygons:
     post:
-      summary: Создать новый многоугольник
+      summary: Create new polygon
       requestBody:
         required: true
         content:

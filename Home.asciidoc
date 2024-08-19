@@ -1,0 +1,27 @@
+paths:
+  /polygons:
+    post:
+      summary: Создать новый многоугольник
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                vertices:
+                  type: array
+                  items:
+                    type: array
+                    minItems: 2
+                    maxItems: 2
+                  minItems: 3
+      responses:
+        '201':
+          description: Многоугольник создан
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Polygon'
+        '400':
+          description: Неверные данные многоугольника

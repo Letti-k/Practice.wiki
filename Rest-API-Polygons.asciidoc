@@ -3,6 +3,7 @@ title: Polygon Creator API
 baseUri: https://createpolygon.com
 
 /polygons:
+
   post:
     description: Create new polygon.
     body:
@@ -26,6 +27,7 @@ baseUri: https://createpolygon.com
         description: Invalid request body.
 
 /polygonsList:
+
  get:
     description: Retrieves all polygons.
     responses:
@@ -37,6 +39,7 @@ baseUri: https://createpolygon.com
         description: Polygons not found.
 
 /polygons/{id}:
+
   get:
     description: Retrieves a polygon by ID.
     parameters:

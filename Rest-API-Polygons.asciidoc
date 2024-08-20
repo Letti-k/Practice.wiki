@@ -7,6 +7,7 @@ baseUri: https://createpolygon.com
 Код 400 приходит, если параметры вершин неверно указаны.
 
 /polygons:
+
   post:
     description: Create new polygon.
     body:

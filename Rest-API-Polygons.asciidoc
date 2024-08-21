@@ -41,7 +41,7 @@ baseUri: https://createpolygon.com
             example: [{ "id": 1, "vertices": [...], "color": "#FF0000", "createdAt": "2024-10-31", "updatedAt": null }, { "id": 2, "vertices": [...], ...}, ...]
       404:
         description: Polygons not found.
-
+ 
 /polygons/{id}:
 
   get:
